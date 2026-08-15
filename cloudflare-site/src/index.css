@@ -1,1 +1,937 @@
-@import "tailwindcss";  
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+|--------------------------------------------------------------------------
+| Base
+|--------------------------------------------------------------------------
+*/
+
+:root {
+    color-scheme: light;
+}
+
+:root.dark {
+    color-scheme: dark;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+}
+
+body {
+    min-width: 320px;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+::selection {
+    background: rgba(96, 165, 250, 0.3);
+}
+
+/*
+|--------------------------------------------------------------------------
+| Scrollbar
+|--------------------------------------------------------------------------
+*/
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f8fafc;
+}
+
+::-webkit-scrollbar-thumb {
+    border: 2px solid #f8fafc;
+    border-radius: 999px;
+    background: #cbd5e1;
+}
+
+.dark ::-webkit-scrollbar-track {
+    background: #0b0f19;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    border-color: #0b0f19;
+    background: #334155;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Scroll Progress
+|--------------------------------------------------------------------------
+*/
+
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 200;
+
+    width: 100%;
+    height: 3px;
+
+    pointer-events: none;
+}
+
+#scroll-progress-bar {
+    width: 0;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #38bdf8,
+            #60a5fa,
+            #818cf8
+        );
+
+    transition: width 80ms linear;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Navigation
+|--------------------------------------------------------------------------
+*/
+
+.nav-link-active {
+    color: #2563eb !important;
+}
+
+.dark .nav-link-active {
+    color: #7dd3fc !important;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Hero Background
+|--------------------------------------------------------------------------
+*/
+
+.premium-grid {
+    background-image:
+        linear-gradient(
+            rgba(15, 23, 42, 0.04) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(15, 23, 42, 0.04) 1px,
+            transparent 1px
+        );
+
+    background-size: 48px 48px;
+}
+
+.dark .premium-grid {
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.045) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.045) 1px,
+            transparent 1px
+        );
+}
+
+/*
+|--------------------------------------------------------------------------
+| Full Hero Lanyard Layer
+|--------------------------------------------------------------------------
+*/
+
+#home {
+    position: relative;
+    isolation: isolate;
+    overflow: visible;
+}
+
+#lanyard-3d-root {
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+
+    overflow: visible;
+    pointer-events: auto;
+}
+
+.lanyard-stage {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+
+    overflow: visible;
+
+    touch-action: none;
+    user-select: none;
+}
+
+.lanyard-stage canvas {
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100vh;
+
+    background: transparent !important;
+    outline: none;
+
+    pointer-events: auto;
+    touch-action: none;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Hero Layer Priority
+|--------------------------------------------------------------------------
+|
+| Navbar               : z-100 (Tailwind in HTML)
+| Action dock / social : z-70  (Tailwind in HTML)
+| 3D lanyard           : z-60
+| Hero text/content    : z-20  (Tailwind in HTML)
+|
+| This allows the ID card to pass in front of the name while
+| Explore / Contact / social links remain clickable.
+|
+*/
+
+@media (min-width: 1280px) {
+    #lanyard-3d-root {
+        z-index: 60;
+    }
+
+    /*
+     * The current Hero action dock already uses z-[70] in index.html.
+     * This selector is an extra safeguard if the Tailwind class is present.
+     */
+    #home [class*="z-[70]"] {
+        z-index: 70 !important;
+    }
+}
+
+
+
+@media (max-width: 1279px) {
+    #lanyard-3d-root,
+    .lanyard-stage,
+    .lanyard-stage canvas {
+        min-height: 100vh;
+    }
+
+    .lanyard-help {
+        right: 50%;
+        bottom: 12px;
+        transform: translateX(50%);
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Typing Cursor
+|--------------------------------------------------------------------------
+*/
+
+.typing-cursor {
+    display: inline-block;
+
+    width: 2px;
+    height: 1em;
+
+    margin-left: 4px;
+
+    background: currentColor;
+
+    vertical-align: -0.12em;
+
+    animation:
+        cursor-blink 0.8s steps(1) infinite;
+}
+
+@keyframes cursor-blink {
+    0%,
+    45% {
+        opacity: 1;
+    }
+
+    50%,
+    100% {
+        opacity: 0;
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Floating Decoration
+|--------------------------------------------------------------------------
+*/
+
+.floating-decoration {
+    animation:
+        premium-float 6s ease-in-out infinite;
+}
+
+.floating-decoration-delayed {
+    animation:
+        premium-float 7.5s ease-in-out
+        1.2s infinite;
+}
+
+@keyframes premium-float {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    50% {
+        transform:
+            translate3d(0, -12px, 0);
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Reveal Animation
+|--------------------------------------------------------------------------
+*/
+
+[data-reveal] {
+    opacity: 0;
+
+    transform:
+        translate3d(0, 28px, 0);
+
+    transition:
+        opacity 700ms ease,
+        transform 700ms
+            cubic-bezier(
+                0.22,
+                1,
+                0.36,
+                1
+            );
+}
+
+[data-reveal="left"] {
+    transform:
+        translate3d(-32px, 0, 0);
+}
+
+[data-reveal="right"] {
+    transform:
+        translate3d(32px, 0, 0);
+}
+
+[data-reveal].is-visible {
+    opacity: 1;
+
+    transform:
+        translate3d(0, 0, 0);
+}
+
+/*
+|--------------------------------------------------------------------------
+| Premium Cards
+|--------------------------------------------------------------------------
+*/
+
+.premium-card {
+    position: relative;
+
+    overflow: hidden;
+
+    transition:
+        transform 350ms
+            cubic-bezier(
+                0.22,
+                1,
+                0.36,
+                1
+            ),
+        box-shadow 350ms ease,
+        border-color 350ms ease;
+}
+
+.premium-card::before {
+    position: absolute;
+    inset: 0;
+
+    content: "";
+
+    background:
+        linear-gradient(
+            130deg,
+            transparent 25%,
+            rgba(255, 255, 255, 0.5),
+            transparent 65%
+        );
+
+    opacity: 0;
+
+    transform:
+        translateX(-100%);
+
+    transition:
+        opacity 450ms ease,
+        transform 700ms ease;
+
+    pointer-events: none;
+}
+
+.premium-card:hover {
+    transform:
+        translate3d(0, -7px, 0);
+}
+
+.premium-card:hover::before {
+    opacity: 0.35;
+
+    transform:
+        translateX(100%);
+}
+
+.dark .premium-card::before {
+    background:
+        linear-gradient(
+            130deg,
+            transparent 25%,
+            rgba(125, 211, 252, 0.1),
+            transparent 65%
+        );
+}
+
+/*
+|--------------------------------------------------------------------------
+| Skills Marquee
+|--------------------------------------------------------------------------
+*/
+
+.skills-marquee {
+    overflow: hidden;
+
+    mask-image:
+        linear-gradient(
+            to right,
+            transparent,
+            black 10%,
+            black 90%,
+            transparent
+        );
+}
+
+.skills-marquee-track {
+    display: flex;
+
+    width: max-content;
+
+    gap: 12px;
+
+    animation:
+        skills-scroll 28s linear infinite;
+}
+
+.skills-marquee:hover
+.skills-marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes skills-scroll {
+    from {
+        transform:
+            translateX(0);
+    }
+
+    to {
+        transform:
+            translateX(-50%);
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Scroll to Top
+|--------------------------------------------------------------------------
+*/
+
+#scroll-top-button {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 120;
+
+    display: grid;
+
+    width: 46px;
+    height: 46px;
+
+    place-items: center;
+
+    border-radius: 999px;
+
+    opacity: 0;
+
+    transform:
+        translateY(16px)
+        scale(0.9);
+
+    pointer-events: none;
+
+    transition:
+        opacity 250ms ease,
+        transform 250ms ease,
+        background-color 250ms ease;
+}
+
+#scroll-top-button.scroll-top-visible {
+    opacity: 1;
+
+    transform:
+        translateY(0)
+        scale(1);
+
+    pointer-events: auto;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Responsive
+|--------------------------------------------------------------------------
+*/
+
+@media (max-width: 1279px) {
+    #lanyard-3d-root {
+        position: relative;
+
+        min-height: 600px;
+    }
+
+    .lanyard-stage {
+        min-height: 600px;
+    }
+
+    .lanyard-stage canvas {
+        min-height: 600px;
+    }
+
+    .lanyard-help {
+        right: 50%;
+        bottom: 12px;
+
+        transform: translateX(50%);
+    }
+}
+
+@media (max-width: 640px) {
+    #lanyard-3d-root,
+    .lanyard-stage,
+    .lanyard-stage canvas {
+        min-height: 520px;
+    }
+
+    .lanyard-help {
+        font-size: 11px;
+    }
+
+    #scroll-top-button {
+        right: 16px;
+        bottom: 16px;
+    }
+}
+
+@media (
+    prefers-reduced-motion:
+    reduce
+) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        animation-duration:
+            0.01ms !important;
+
+        animation-iteration-count:
+            1 !important;
+
+        transition-duration:
+            0.01ms !important;
+    }
+
+    [data-reveal] {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| About Me Normal / Dev View Toggle
+|--------------------------------------------------------------------------
+*/
+
+.about-toggle-track {
+    position: relative;
+
+    display: block;
+
+    width: 48px;
+    height: 28px;
+
+    flex-shrink: 0;
+
+    border-radius: 999px;
+
+    background: #cbd5e1;
+
+    transition:
+        background-color 250ms ease,
+        box-shadow 250ms ease;
+}
+
+.dark .about-toggle-track {
+    background: #374151;
+}
+
+.about-toggle-knob {
+    position: absolute;
+
+    top: 3px;
+    left: 3px;
+
+    display: block;
+
+    width: 22px;
+    height: 22px;
+
+    border-radius: 999px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 2px 8px
+        rgba(15, 23, 42, 0.25);
+
+    transform: translateX(0);
+
+    transition:
+        transform 280ms
+        cubic-bezier(
+            0.22,
+            1,
+            0.36,
+            1
+        );
+}
+
+#about-view-toggle[
+    aria-pressed="true"
+]
+.about-toggle-track {
+    background: #0ea5e9;
+
+    box-shadow:
+        0 0 0 4px
+        rgba(14, 165, 233, 0.12);
+}
+
+#about-view-toggle[
+    aria-pressed="true"
+]
+.about-toggle-knob {
+    transform: translateX(20px);
+}
+
+/*
+ * Atribut hidden harus selalu
+ * menyembunyikan elemen.
+ */
+#about-normal-view[hidden],
+#about-dev-view[hidden] {
+    display: none !important;
+}
+
+/*
+ * Animasi saat panel berganti.
+ */
+#about-normal-view:not([hidden]),
+#about-dev-view:not([hidden]) {
+    animation:
+        about-panel-enter
+        350ms
+        cubic-bezier(
+            0.22,
+            1,
+            0.36,
+            1
+        );
+}
+
+@keyframes about-panel-enter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Project Gallery Slider
+|--------------------------------------------------------------------------
+*/
+
+.gallery-slider {
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+    overscroll-behavior-inline: contain;
+    cursor: grab;
+}
+
+.gallery-slider:active {
+    cursor: grabbing;
+}
+
+.gallery-slider::-webkit-scrollbar {
+    display: none;
+}
+    
+
+@media (max-width: 1279px) {
+    #lanyard-3d-root,
+    .lanyard-stage,
+    .lanyard-stage canvas {
+        display: none !important;
+    }
+}
+/*
+|--------------------------------------------------------------------------
+| Premium Project Gallery
+|--------------------------------------------------------------------------
+*/
+
+.premium-gallery-slider {
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+    overscroll-behavior-inline: contain;
+    cursor: grab;
+}
+
+.premium-gallery-slider:active {
+    cursor: grabbing;
+}
+
+.premium-gallery-slider::-webkit-scrollbar {
+    display: none;
+}
+
+.premium-gallery-slider > * {
+    scroll-margin-inline: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .premium-gallery-slider,
+    .premium-gallery-slider * {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+/* =========================================================
+   PROJECTS — EDITORIAL CLEAN PREMIUM
+   ========================================================= */
+
+#projects {
+    position: relative;
+}
+
+/* Card */
+#projects article {
+    isolation: isolate;
+    min-width: 0;
+
+    transition:
+        transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 350ms ease,
+        box-shadow 350ms ease;
+}
+
+#projects article:hover {
+    transform: translateY(-5px);
+}
+
+/* Seluruh card clickable */
+#projects article > a {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+}
+
+/* =========================================================
+   PROJECT IMAGE
+   ========================================================= */
+
+#projects article > a > div:first-child {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+#projects article > a > div:first-child img {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition:
+        transform 700ms
+        cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#projects article:hover
+> a
+> div:first-child
+img {
+    transform: scale(1.035);
+}
+
+/* =========================================================
+   CONTENT
+   ========================================================= */
+
+#projects article > a > div:last-child {
+    display: flex;
+    min-height: 122px;
+    flex: 1;
+    align-items: flex-end;
+}
+
+/* Supaya judul yang panjang tetap rapi */
+#projects article h3 {
+    display: -webkit-box;
+    overflow: hidden;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+/* Technology list */
+#projects article h3 + div {
+    min-height: 20px;
+}
+
+/* Arrow */
+#projects article > a > div:last-child > span {
+    flex-shrink: 0;
+}
+
+/* =========================================================
+   HOVER — IMAGE OVERLAY
+   ========================================================= */
+
+#projects article > a > div:first-child::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(15, 23, 42, 0.08),
+            transparent 45%
+        );
+
+    opacity: 0;
+
+    transition:
+        opacity 350ms ease;
+}
+
+#projects article:hover
+> a
+> div:first-child::after {
+    opacity: 1;
+}
+
+/* =========================================================
+   DESKTOP
+   ========================================================= */
+
+@media (min-width: 1024px) {
+
+    #projects article
+    > a
+    > div:last-child {
+        min-height: 128px;
+    }
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (
+    min-width: 640px
+) and (
+    max-width: 1023px
+) {
+
+    #projects article
+    > a
+    > div:first-child {
+        aspect-ratio: 16 / 8.5;
+    }
+
+    #projects article
+    > a
+    > div:last-child {
+        min-height: 115px;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 639px) {
+
+    #projects article
+    > a
+    > div:first-child {
+        aspect-ratio: 16 / 9;
+    }
+
+    #projects article
+    > a
+    > div:last-child {
+        min-height: 0;
+        padding-top: 16px;
+    }
+
+    #projects article h3 {
+        font-size: 1.1rem;
+    }
+}
